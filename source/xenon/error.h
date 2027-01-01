@@ -3,7 +3,7 @@
 #define _ERROR_H_
 
 /* Global variables */
-FILE *error_log;
+extern FILE *error_log;
 
 /* Function prototypes */
 void error_init(void);
