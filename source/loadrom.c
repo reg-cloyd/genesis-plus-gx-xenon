@@ -40,6 +40,19 @@
 #include <ctype.h>
 #include "shared.h"
 
+/* Portable case-insensitive comparison for a fixed number of characters. */
+static int strnicmp_local(const char *a, const char *b, size_t n)
+{
+  while (n--)
+  {
+    unsigned char ca = (unsigned char)tolower((unsigned char)*a++);
+    unsigned char cb = (unsigned char)tolower((unsigned char)*b++);
+    if (ca != cb || ca == 0)
+      return (int)ca - (int)cb;
+  }
+  return 0;
+}
+
 /*** ROM Information ***/
 #define ROMCONSOLE    256
 #define ROMCOPYRIGHT  272
@@ -393,17 +406,17 @@ int load_rom(char *filename)
   if (!size) return(0);
 
   /* Auto-detect system mode from ROM file extension */
-  if (!strnicmp(".sms", &filename[strlen(filename) - 4], 4))
+  if (!strnicmp_local(".sms", &filename[strlen(filename) - 4], 4))
   {
     /* Master System II hardware */
     system_hw = SYSTEM_SMS2;
   }
-  else if (!strnicmp(".gg", &filename[strlen(filename) - 3], 3))
+  else if (!strnicmp_local(".gg", &filename[strlen(filename) - 3], 3))
   {
     /* Game Gear hardware (GG mode) */
     system_hw = SYSTEM_GG;
   }
-  else if (!strnicmp(".sg", &filename[strlen(filename) - 3], 3))
+  else if (!strnicmp_local(".sg", &filename[strlen(filename) - 3], 3))
   {
     /* SG-1000 hardware */
     system_hw = SYSTEM_SG;
@@ -414,7 +427,7 @@ int load_rom(char *filename)
     system_hw = SYSTEM_MD;
 
     /* Decode .MDX format */
-    if (!strnicmp(".mdx", &filename[strlen(filename) - 4], 4))
+    if (!strnicmp_local(".mdx", &filename[strlen(filename) - 4], 4))
     {
       for (i = 4; i < size - 1; i++)
       {
@@ -539,9 +552,9 @@ void region_autodetect(void)
     char c;
 
     /* from Gens */
-    if (!strnicmp(rominfo.country, "eur", 3)) country |= 8;
-    else if (!strnicmp(rominfo.country, "usa", 3)) country |= 4;
-    else if (!strnicmp(rominfo.country, "jap", 3)) country |= 1;
+    if (!strnicmp_local(rominfo.country, "eur", 3)) country |= 8;
+    else if (!strnicmp_local(rominfo.country, "usa", 3)) country |= 4;
+    else if (!strnicmp_local(rominfo.country, "jap", 3)) country |= 1;
     else
     {
       /* look for each characters */
