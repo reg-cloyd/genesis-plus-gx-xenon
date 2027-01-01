@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 //#include <wiiuse/wpad.h>
 //#include <sys/dir.h>
 #include <malloc.h>
@@ -190,7 +191,15 @@ int FileSortCallback(const void *f1, const void *f2) {
     if (((BROWSERENTRY *) f1)->isdir && !(((BROWSERENTRY *) f2)->isdir)) return -1;
     if (!(((BROWSERENTRY *) f1)->isdir) && ((BROWSERENTRY *) f2)->isdir) return 1;
 
-    return stricmp(((BROWSERENTRY *) f1)->filename, ((BROWSERENTRY *) f2)->filename);
+    const unsigned char *a = (const unsigned char *)((BROWSERENTRY *) f1)->filename;
+    const unsigned char *b = (const unsigned char *)((BROWSERENTRY *) f2)->filename;
+    while (*a && *b) {
+        int ca = tolower(*a++);
+        int cb = tolower(*b++);
+        if (ca != cb)
+            return ca - cb;
+    }
+    return tolower(*a) - tolower(*b);
 }
 
 /***************************************************************************
