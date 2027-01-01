@@ -643,7 +643,8 @@ void FreeTypeGX::getOffset(wchar_t *text, ftgxDataOffset* offset) {
  * \overload
  */
 void FreeTypeGX::getOffset(wchar_t const *text, ftgxDataOffset* offset) {
-    this->getOffset(text, offset);
+    // The implementation only reads text; use the non-const overload to share the logic.
+    this->getOffset(const_cast<wchar_t *>(text), offset);
 }
 
 /**
