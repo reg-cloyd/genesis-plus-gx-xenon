@@ -18,14 +18,20 @@ void SYSInputReset() {
 void SYSInputUpdate() {
 
     usb_do_poll();
-    int joynum = 0;
+    int dev = 0;
+    int joynum = 0; /* physical Xbox 360 controller */
 
-    for (joynum = 0; joynum < MAX_INPUTS; joynum++) {
-
-        get_controller_data(&ctrl[joynum], joynum);
+    /* input.dev[] has gaps (player 2 is usually at index 4),
+       so device slots and physical controllers are counted separately */
+    for (dev = 0; dev < MAX_DEVICES; dev++) {
 
         /* reset input */
-        input.pad[joynum] = 0;
+        input.pad[dev] = 0;
+
+        if (input.dev[dev] == NO_DEVICE || joynum >= 4)
+            continue;
+
+        get_controller_data(&ctrl[joynum], joynum);
 
         /*
                 if(ctrl[joynum].logo){
@@ -54,54 +60,54 @@ void SYSInputUpdate() {
         }
 
         {
-            switch (input.dev[joynum]) {
+            switch (input.dev[dev]) {
                 case DEVICE_PAD3B:
                 {
-                    if (ctrl[joynum].x) input.pad[joynum] |= INPUT_A;
-                    if (ctrl[joynum].a) input.pad[joynum] |= INPUT_B;
-                    if (ctrl[joynum].b) input.pad[joynum] |= INPUT_C;
+                    if (ctrl[joynum].x) input.pad[dev] |= INPUT_A;
+                    if (ctrl[joynum].a) input.pad[dev] |= INPUT_B;
+                    if (ctrl[joynum].b) input.pad[dev] |= INPUT_C;
 
-                    if (ctrl[joynum].start) input.pad[joynum] |= INPUT_START;
-                    if (ctrl[joynum].select) input.pad[joynum] |= INPUT_MODE;
-                    if (ctrl[joynum].up) input.pad[joynum] |= INPUT_UP;
+                    if (ctrl[joynum].start) input.pad[dev] |= INPUT_START;
+                    if (ctrl[joynum].select) input.pad[dev] |= INPUT_MODE;
+                    if (ctrl[joynum].up) input.pad[dev] |= INPUT_UP;
                     else
-                        if (ctrl[joynum].down) input.pad[joynum] |= INPUT_DOWN;
-                    if (ctrl[joynum].left) input.pad[joynum] |= INPUT_LEFT;
+                        if (ctrl[joynum].down) input.pad[dev] |= INPUT_DOWN;
+                    if (ctrl[joynum].left) input.pad[dev] |= INPUT_LEFT;
                     else
-                        if (ctrl[joynum].right) input.pad[joynum] |= INPUT_RIGHT;
+                        if (ctrl[joynum].right) input.pad[dev] |= INPUT_RIGHT;
                     break;
                 }
                 case DEVICE_PAD2B:
                 {
-                    if (ctrl[joynum].a) input.pad[joynum] |= INPUT_A;
-                    if (ctrl[joynum].b) input.pad[joynum] |= INPUT_B;
-                    if (ctrl[joynum].start) input.pad[joynum] |= INPUT_START;
-                    if (ctrl[joynum].select) input.pad[joynum] |= INPUT_MODE;
-                    if (ctrl[joynum].up) input.pad[joynum] |= INPUT_UP;
+                    if (ctrl[joynum].a) input.pad[dev] |= INPUT_A;
+                    if (ctrl[joynum].b) input.pad[dev] |= INPUT_B;
+                    if (ctrl[joynum].start) input.pad[dev] |= INPUT_START;
+                    if (ctrl[joynum].select) input.pad[dev] |= INPUT_MODE;
+                    if (ctrl[joynum].up) input.pad[dev] |= INPUT_UP;
                     else
-                        if (ctrl[joynum].down) input.pad[joynum] |= INPUT_DOWN;
-                    if (ctrl[joynum].left) input.pad[joynum] |= INPUT_LEFT;
+                        if (ctrl[joynum].down) input.pad[dev] |= INPUT_DOWN;
+                    if (ctrl[joynum].left) input.pad[dev] |= INPUT_LEFT;
                     else
-                        if (ctrl[joynum].right) input.pad[joynum] |= INPUT_RIGHT;
+                        if (ctrl[joynum].right) input.pad[dev] |= INPUT_RIGHT;
                     break;
                 }
                 case DEVICE_PAD6B:
                 {
-                    if (ctrl[joynum].a) input.pad[joynum] |= INPUT_A;
-                    if (ctrl[joynum].b) input.pad[joynum] |= INPUT_B;
-                    if (ctrl[joynum].rb) input.pad[joynum] |= INPUT_C;
-                    if (ctrl[joynum].start) input.pad[joynum] |= INPUT_START;
-                    if (ctrl[joynum].x) input.pad[joynum] |= INPUT_X;
-                    if (ctrl[joynum].y) input.pad[joynum] |= INPUT_Y;
-                    if (ctrl[joynum].lb) input.pad[joynum] |= INPUT_Z;
-                    if (ctrl[joynum].select) input.pad[joynum] |= INPUT_MODE;
+                    if (ctrl[joynum].a) input.pad[dev] |= INPUT_A;
+                    if (ctrl[joynum].b) input.pad[dev] |= INPUT_B;
+                    if (ctrl[joynum].rb) input.pad[dev] |= INPUT_C;
+                    if (ctrl[joynum].start) input.pad[dev] |= INPUT_START;
+                    if (ctrl[joynum].x) input.pad[dev] |= INPUT_X;
+                    if (ctrl[joynum].y) input.pad[dev] |= INPUT_Y;
+                    if (ctrl[joynum].lb) input.pad[dev] |= INPUT_Z;
+                    if (ctrl[joynum].select) input.pad[dev] |= INPUT_MODE;
 
-                    if (ctrl[joynum].up) input.pad[joynum] |= INPUT_UP;
+                    if (ctrl[joynum].up) input.pad[dev] |= INPUT_UP;
                     else
-                        if (ctrl[joynum].down) input.pad[joynum] |= INPUT_DOWN;
-                    if (ctrl[joynum].left) input.pad[joynum] |= INPUT_LEFT;
+                        if (ctrl[joynum].down) input.pad[dev] |= INPUT_DOWN;
+                    if (ctrl[joynum].left) input.pad[dev] |= INPUT_LEFT;
                     else
-                        if (ctrl[joynum].right) input.pad[joynum] |= INPUT_RIGHT;
+                        if (ctrl[joynum].right) input.pad[dev] |= INPUT_RIGHT;
                     break;
                 }
                 default:
@@ -109,5 +115,6 @@ void SYSInputUpdate() {
             }
         }
         old_ctrl[joynum] = ctrl[joynum];
+        joynum++;
     }
 }
