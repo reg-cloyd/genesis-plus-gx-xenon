@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <byteswap.h>
+#include <time/time.h>
 
 #include "osd.h"
 
