@@ -135,7 +135,7 @@ typedef struct
 } _m68k_memory_map;
 
 /* 68k memory map */
-_m68k_memory_map m68k_memory_map[256];
+extern _m68k_memory_map m68k_memory_map[256];
 
 /* Read data immediately following the PC */
 #define m68k_read_immediate_16(address) *(uint16 *)(m68k_memory_map[((address)>>16)&0xff].base + ((address) & 0xffff))
