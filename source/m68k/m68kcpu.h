@@ -713,7 +713,7 @@ typedef struct
 } m68ki_cpu_core;
 
 /* The CPU core */
-m68ki_cpu_core m68ki_cpu;
+extern m68ki_cpu_core m68ki_cpu;
 
 /* Prevent static data from being redefined when this file is included */
 #ifndef _MEM68K_H_
