@@ -45,6 +45,10 @@ static const char copyright_notice[] =
 #include "m68kcpu.h"
 #include "m68kops.h"
 
+/* Single definitions for shared 68k state. */
+_m68k_memory_map m68k_memory_map[256];
+m68ki_cpu_core m68ki_cpu;
+
 /* ======================================================================== */
 /* ================================= DATA ================================= */
 /* ======================================================================== */
