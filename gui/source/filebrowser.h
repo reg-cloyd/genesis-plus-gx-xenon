@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 #include <xetypes.h>
-#include <newlib/vfs.h>
+#include <sys/dirent.h>
 
 #define MAXJOLIET 255
 #define MAXDISPLAY 45
