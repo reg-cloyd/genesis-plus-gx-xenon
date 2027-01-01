@@ -14,6 +14,10 @@
 #include <xetypes.h>
 #include <sys/dirent.h>
 
+#ifndef MAXPATHLEN
+#define MAXPATHLEN 1024
+#endif
+
 #define MAXJOLIET 255
 #define MAXDISPLAY 45
 
