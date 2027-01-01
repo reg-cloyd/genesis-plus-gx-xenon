@@ -15,39 +15,6 @@
 static unsigned int spinlock = 0;
 static int lockcount = 0;
 
-// miss in gligli libxenon
-int stat(const char * __restrict path, struct stat * __restrict buf) {
-    int fd = -1;
-    fd = open(path, O_RDONLY);
-
-    if (fd) {
-        return fstat(fd, buf);
-    }
-    return ENOENT; // file doesn't exist
-}
-
-void __malloc_lock(struct _reent *_r) {
-    //putch('m');
-    assert(lockcount >= 0);
-
-    if (!lockcount) {
-        lock(&spinlock);
-    }
-
-    lockcount++;
-}
-
-void __malloc_unlock(struct _reent *_r) {
-    //putch('u');
-    assert(lockcount > 0);
-
-    lockcount--;
-
-    if (!lockcount) {
-        unlock(&spinlock);
-    }
-}
-
 void usleep(int i) {
     udelay(i);
 }
