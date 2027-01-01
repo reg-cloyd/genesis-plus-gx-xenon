@@ -7,6 +7,8 @@
 #include "xesys.h"
 #include "xeinput.h"
 
+extern void osd_call(int);
+
 static struct controller_data_s ctrl[MAX_INPUTS];
 static struct controller_data_s old_ctrl[MAX_INPUTS];
 
@@ -56,7 +58,7 @@ void SYSInputUpdate() {
          */
         // ask to leave
         if ((old_ctrl[joynum].logo == 1) && (ctrl[joynum].logo == 0)) {
-            /* No OSD callback is provided by this Xenon port. */
+            osd_call(-1);
         }
 
         {
