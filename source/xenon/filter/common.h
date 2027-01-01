@@ -38,15 +38,21 @@
 extern uint32_t   RGBtoYUV[16777216];
 extern uint32_t   YUV1, YUV2;
 
+/* Absolute difference without unsigned underflow. */
+static __inline uint32_t hqx_abs_diff(uint32_t a, uint32_t b)
+{
+    return (a > b) ? (a - b) : (b - a);
+}
+
 /* Test if there is difference in color */
 static __inline  int Diff(uint32_t w1, uint32_t w2)
 {
     // Mask against RGB_MASK to discard the alpha channel
     YUV1 = RGBtoYUV[w1];
     YUV2 = RGBtoYUV[w2];
-    return ( ( abs((YUV1 & Ymask) - (YUV2 & Ymask)) > trY ) ||
-            ( abs((YUV1 & Umask) - (YUV2 & Umask)) > trU ) ||
-            ( abs((YUV1 & Vmask) - (YUV2 & Vmask)) > trV ) );
+    return ( ( hqx_abs_diff((YUV1 & Ymask), (YUV2 & Ymask)) > trY ) ||
+            ( hqx_abs_diff((YUV1 & Umask), (YUV2 & Umask)) > trU ) ||
+            ( hqx_abs_diff((YUV1 & Vmask), (YUV2 & Vmask)) > trV ) );
 }
 
 /* Interpolate functions */
