@@ -76,6 +76,11 @@
 #define PIXEL22_5   Interp5(dp+dpL+dpL+2, w[6], w[8]);
 #define PIXEL22_C   *(dp+dpL+dpL+2) = w[5];
 
+static inline uint32_t hq3x_abs_diff(uint32_t a, uint32_t b)
+{
+    return (a > b) ? (a - b) : (b - a);
+}
+
 HQX_API void HQX_CALLCONV hq3x_32( uint32_t * sp, uint32_t * dp, int Xres, int Yres )
 {
     int  i, j, k;
@@ -143,9 +148,9 @@ HQX_API void HQX_CALLCONV hq3x_32( uint32_t * sp, uint32_t * dp, int Xres, int Y
                 if ( w[k] != w[5] )
                 {
                     YUV2 = RGBtoYUV[w[k]];
-                    if ( ( abs((YUV1 & Ymask) - (YUV2 & Ymask)) > trY ) ||
-                            ( abs((YUV1 & Umask) - (YUV2 & Umask)) > trU ) ||
-                            ( abs((YUV1 & Vmask) - (YUV2 & Vmask)) > trV ) )
+                    if ( ( hq3x_abs_diff((YUV1 & Ymask), (YUV2 & Ymask)) > trY ) ||
+                            ( hq3x_abs_diff((YUV1 & Umask), (YUV2 & Umask)) > trU ) ||
+                            ( hq3x_abs_diff((YUV1 & Vmask), (YUV2 & Vmask)) > trV ) )
                         pattern |= flag;
                 }
                 flag <<= 1;
