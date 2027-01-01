@@ -60,7 +60,7 @@ int load_archive(char *filename)
     int ret = 0;
 
     /* Attempt to open the archive */
-    unzFile *fd = unzOpen(filename);
+    unzFile fd = unzOpen(filename);
     if (!fd) return 0;
 
     /* Go to first file in archive */
@@ -119,7 +119,7 @@ int load_archive(char *filename)
   else
   {
     /* Open file */
-    gzFile *gd = gzopen(filename, "rb");
+    gzFile gd = gzopen(filename, "rb");
     if (!gd) return 0;
 
     /* Get file size */
@@ -162,7 +162,7 @@ int check_zip(char *filename)
 /*
     Returns the size of a GZ compressed file.
 */
-int gzsize(gzFile *gd)
+int gzsize(gzFile gd)
 {
   #define CHUNKSIZE   (0x10000)
   int size = 0, length = 0;
