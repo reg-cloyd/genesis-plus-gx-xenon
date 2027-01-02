@@ -28,3 +28,6 @@ void error(char *format, ...)
   va_end(ap);
 }
 
+
+/* -fcommon style global used by error.c */
+int log_error = 0;

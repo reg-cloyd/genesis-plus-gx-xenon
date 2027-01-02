@@ -40,6 +40,9 @@ enum {
     UvRight
 };
 
+int useFullScreen(void); /* g_genplus.cpp */
+int getVideoFitler(void);
+
 //wiigui-xenon video.cpp
 struct XenosDevice * GetVideoDevice();
 
@@ -47,7 +50,7 @@ float ScreenUv[4] = {0.f, 1.0f, 1.0f, 0.f};
 
 static unsigned char * hq_buffer = NULL;
 static unsigned char * texture_buffer = NULL;
-static int texture_pitch = NULL;
+static int texture_pitch = 0;
 
 void update_texture_viewport() {
     struct XenosSurface * fb = Xe_GetFramebufferSurface(g_pVideoDevice);

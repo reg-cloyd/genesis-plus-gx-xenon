@@ -7,6 +7,8 @@
 #include "xesys.h"
 #include "xeinput.h"
 
+void osd_call(int i); /* g_genplus.cpp */
+
 static struct controller_data_s ctrl[MAX_INPUTS];
 static struct controller_data_s old_ctrl[MAX_INPUTS];
 

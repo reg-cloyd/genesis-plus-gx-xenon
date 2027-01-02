@@ -45,6 +45,6 @@
 /* Function prototypes */
 int load_archive(char *filename);
 int check_zip(char *filename);
-int gzsize(gzFile *gd);
+int gzsize(gzFile gd);
 
 #endif /* _FILEIO_H_ */

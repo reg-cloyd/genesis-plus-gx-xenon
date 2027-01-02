@@ -1,3 +1,4 @@
+#include <string.h>
 #include <stdlib.h>
 #include <wchar.h>
 
@@ -23,7 +24,7 @@ wcsdup(const wchar_t *str) {
     if (!copy)
         return (NULL);
 
-    return (wmemcpy(copy, str, len));
+    return (memcpy(copy, str, len * sizeof (wchar_t)));
 }
 
 wchar_t *

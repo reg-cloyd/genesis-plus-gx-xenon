@@ -7,6 +7,7 @@
  *
  ********************************************************************************************/
 
+#include <string.h>
 #include <stdio.h>
 #include <malloc.h>
 #include <xetypes.h>

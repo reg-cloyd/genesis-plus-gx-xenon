@@ -37,6 +37,7 @@
  *
  ****************************************************************************************/
 
+#include <strings.h>
 #include <ctype.h>
 #include "shared.h"
 
@@ -393,17 +394,17 @@ int load_rom(char *filename)
   if (!size) return(0);
 
   /* Auto-detect system mode from ROM file extension */
-  if (!strnicmp(".sms", &filename[strlen(filename) - 4], 4))
+  if (!strncasecmp(".sms", &filename[strlen(filename) - 4], 4))
   {
     /* Master System II hardware */
     system_hw = SYSTEM_SMS2;
   }
-  else if (!strnicmp(".gg", &filename[strlen(filename) - 3], 3))
+  else if (!strncasecmp(".gg", &filename[strlen(filename) - 3], 3))
   {
     /* Game Gear hardware (GG mode) */
     system_hw = SYSTEM_GG;
   }
-  else if (!strnicmp(".sg", &filename[strlen(filename) - 3], 3))
+  else if (!strncasecmp(".sg", &filename[strlen(filename) - 3], 3))
   {
     /* SG-1000 hardware */
     system_hw = SYSTEM_SG;
@@ -414,7 +415,7 @@ int load_rom(char *filename)
     system_hw = SYSTEM_MD;
 
     /* Decode .MDX format */
-    if (!strnicmp(".mdx", &filename[strlen(filename) - 4], 4))
+    if (!strncasecmp(".mdx", &filename[strlen(filename) - 4], 4))
     {
       for (i = 4; i < size - 1; i++)
       {
@@ -539,9 +540,9 @@ void region_autodetect(void)
     char c;
 
     /* from Gens */
-    if (!strnicmp(rominfo.country, "eur", 3)) country |= 8;
-    else if (!strnicmp(rominfo.country, "usa", 3)) country |= 4;
-    else if (!strnicmp(rominfo.country, "jap", 3)) country |= 1;
+    if (!strncasecmp(rominfo.country, "eur", 3)) country |= 8;
+    else if (!strncasecmp(rominfo.country, "usa", 3)) country |= 4;
+    else if (!strncasecmp(rominfo.country, "jap", 3)) country |= 1;
     else
     {
       /* look for each characters */
