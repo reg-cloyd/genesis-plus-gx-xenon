@@ -888,23 +888,12 @@ static int MenuBrowseDevice() {
 
     ShutoffRumble();
 
-    // populate initial directory listing
-    if (BrowseDevice() <= 0) {
-        int choice = WindowPrompt(
-                "Error",
-                "Unable to display files on selected load device.",
-                "Retry",
-                "Check Settings");
-
-        if (choice)
-            return MENU_BROWSE_DEVICE;
-        else
-            return MENU_SETTINGS;
-    }
+    // an empty or missing device still opens, so another tab can be picked
+    BrowseDevice();
 
     int menu = MENU_NONE;
 
-    sprintf(title, "Genesis Plus Xenon - Load Game");
+    sprintf(title, "Load Game - %s", rootdir);
 
     GuiText titleTxt(title, 28, ColorGrey);
     titleTxt.SetAlignment(ALIGN_LEFT, ALIGN_TOP);
@@ -935,6 +924,29 @@ static int MenuBrowseDevice() {
 
     GuiWindow xenon_buttonWindow(screenwidth, screenheight);
     xenon_buttonWindow.Append(&backBtn);
+
+    // device tabs
+    static const char * tabNames[3] = {"USB0", "USB1", "HDD"};
+    static int hddIndex = 0;
+    // sda: = FAT formatted disk, sda0: and up = Xbox 360 (XTAF) partitions
+    static const char * hddRoots[] = {"sda0:/", "sda1:/", "sda2:/", "sda3:/", "sda:/"};
+    const int hddCount = sizeof (hddRoots) / sizeof (hddRoots[0]);
+
+    GuiText * tabTxt[3];
+    GuiImage * tabImg[3];
+    GuiButton * tabBtn[3];
+    for (i = 0; i < 3; i++) {
+        tabTxt[i] = new GuiText(tabNames[i], 18, ColorGrey2);
+        tabImg[i] = new GuiImage(&btnOutline);
+        tabBtn[i] = new GuiButton(btnOutline.GetWidth(), btnOutline.GetHeight());
+        tabBtn[i]->SetAlignment(ALIGN_LEFT, ALIGN_BOTTOM);
+        tabBtn[i]->SetPosition(100 + (i + 1)*(btnOutline.GetWidth() + 20), -35);
+        tabBtn[i]->SetLabel(tabTxt[i]);
+        tabBtn[i]->SetImage(tabImg[i]);
+        tabBtn[i]->SetTrigger(&trigA);
+        tabBtn[i]->SetEffectGrow();
+        xenon_buttonWindow.Append(tabBtn[i]);
+    }
 
     HaltGui();
     mainWindow->Append(&titleTxt);
@@ -975,11 +987,42 @@ static int MenuBrowseDevice() {
         }
         if (backBtn.GetState() == STATE_CLICKED)
             menu = MENU_SETTINGS;
+
+        for (i = 0; i < 3; i++) {
+            if (tabBtn[i]->GetState() != STATE_CLICKED)
+                continue;
+            tabBtn[i]->ResetState();
+
+            if (i == 0) {
+                SelectDevice("uda:/");
+            } else if (i == 1) {
+                SelectDevice("udb:/");
+            } else {
+                // pressing HDD again moves to the next readable partition
+                int start = strncmp(rootdir, "sd", 2) ? hddIndex : hddIndex + 1;
+                for (int n = 0; n < hddCount; n++) {
+                    int idx = (start + n) % hddCount;
+                    DIR * d = opendir(hddRoots[idx]);
+                    if (d) {
+                        closedir(d);
+                        hddIndex = idx;
+                        break;
+                    }
+                }
+                SelectDevice(hddRoots[hddIndex]);
+            }
+            menu = MENU_BROWSE_DEVICE; // rebuild the list
+        }
     }
     HaltGui();
     mainWindow->Remove(&titleTxt);
     mainWindow->Remove(&xenon_buttonWindow);
     mainWindow->Remove(&fileBrowser);
+    for (i = 0; i < 3; i++) {
+        delete tabBtn[i];
+        delete tabImg[i];
+        delete tabTxt[i];
+    }
     return menu;
 }
 

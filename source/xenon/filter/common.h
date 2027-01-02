@@ -44,9 +44,9 @@ static __inline  int Diff(uint32_t w1, uint32_t w2)
     // Mask against RGB_MASK to discard the alpha channel
     YUV1 = RGBtoYUV[w1];
     YUV2 = RGBtoYUV[w2];
-    return ( ( abs((YUV1 & Ymask) - (YUV2 & Ymask)) > trY ) ||
-            ( abs((YUV1 & Umask) - (YUV2 & Umask)) > trU ) ||
-            ( abs((YUV1 & Vmask) - (YUV2 & Vmask)) > trV ) );
+    return ( ( abs((int) ((YUV1 & Ymask) - (YUV2 & Ymask))) > trY ) ||
+            ( abs((int) ((YUV1 & Umask) - (YUV2 & Umask))) > trU ) ||
+            ( abs((int) ((YUV1 & Vmask) - (YUV2 & Vmask))) > trV ) );
 }
 
 /* Interpolate functions */

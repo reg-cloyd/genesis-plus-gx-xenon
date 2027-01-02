@@ -280,6 +280,12 @@ int genesis_main(const char *root, const char * dir, const char *filename) {
     sprintf(sramname, "%s/%s/%s Auto.srm", root, dir, filename);
     sprintf(statename, "%s/%s/%s Auto.gpz", root, dir, filename);
 
+    // the Xbox 360 HDD (XTAF) is read only here, keep saves on the first USB drive
+    if (strncmp(root, "sda", 3) == 0 && root[3] != ':') {
+        sprintf(sramname, "uda:/%s Auto.srm", filename);
+        sprintf(statename, "uda:/%s Auto.gpz", filename);
+    }
+
     strcpy(ROMFilename,filename);
     strcpy(foldername,dir);
     

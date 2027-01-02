@@ -30,7 +30,7 @@ INCLUDES	:=	$(GUI_INC) source source/m68k source/z80 source/sound source/ntsc so
 # options for code generation
 #---------------------------------------------------------------------------------
 ASFLAGS	= -Wa,$(INCLUDE) -Wa,-a32
-CFLAGS	= -ffunction-sections -fdata-sections -g -Ofast -fno-tree-vectorize -fno-tree-slp-vectorize -ftree-vectorizer-verbose=1 -Wall $(MACHDEP) $(INCLUDE) -DNO_SOUND -DLOG_STDOUT -DLIBXENON -DUSE_32BPP_RENDERING
+CFLAGS	= -ffunction-sections -fdata-sections -g -Ofast -fno-tree-vectorize -fno-tree-slp-vectorize -ftree-vectorizer-verbose=1 -Wall -fcommon $(MACHDEP) $(INCLUDE) -DNO_SOUND -DLOG_STDOUT -DLIBXENON -DUSE_32BPP_RENDERING
 CXXFLAGS	=	$(CFLAGS)
 
 LDFLAGS	=	-g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(notdir $@).map
@@ -38,7 +38,7 @@ LDFLAGS	=	-g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(notdir $@).map
 #---------------------------------------------------------------------------------
 # any extra libraries we wish to link with the project
 #---------------------------------------------------------------------------------
-LIBS	:=	-lpng -lbz2  -lxenon -lm -lz -lfreetype
+LIBS	:=	-lxtaf -lfat -lpng -lbz2  -lxenon -lm -lz -lfreetype
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing

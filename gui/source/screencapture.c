@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <png.h>
 #include <sys/time.h>
 #include <time/time.h>

@@ -12,8 +12,11 @@
 
 #include <unistd.h>
 #include <xetypes.h>
-#include <diskio/diskio.h>
-#include <newlib/vfs.h>
+#include <string.h>
+#include <strings.h>
+#include <sys/stat.h>
+#include <dirent.h>
+#include <sys/param.h>
 
 #define MAXJOLIET 255
 #define MAXDISPLAY 45
@@ -40,6 +43,7 @@ int FileSortCallback(const void *f1, const void *f2);
 void ResetBrowser();
 int BrowserChangeFolder();
 int BrowseDevice();
+void SelectDevice(const char * root);
 int BrowseDevice(const char * dir, const char * root);
 bool MakeFilePath(char filepath[], int type, char * filename = NULL, int filenum = -2);
 #endif

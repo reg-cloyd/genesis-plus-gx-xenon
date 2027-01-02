@@ -143,9 +143,9 @@ HQX_API void HQX_CALLCONV hq3x_32( uint32_t * sp, uint32_t * dp, int Xres, int Y
                 if ( w[k] != w[5] )
                 {
                     YUV2 = RGBtoYUV[w[k]];
-                    if ( ( abs((YUV1 & Ymask) - (YUV2 & Ymask)) > trY ) ||
-                            ( abs((YUV1 & Umask) - (YUV2 & Umask)) > trU ) ||
-                            ( abs((YUV1 & Vmask) - (YUV2 & Vmask)) > trV ) )
+                    if ( ( abs((int) ((YUV1 & Ymask) - (YUV2 & Ymask))) > trY ) ||
+                            ( abs((int) ((YUV1 & Umask) - (YUV2 & Umask))) > trU ) ||
+                            ( abs((int) ((YUV1 & Vmask) - (YUV2 & Vmask))) > trV ) )
                         pattern |= flag;
                 }
                 flag <<= 1;

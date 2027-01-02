@@ -190,7 +190,7 @@ int FileSortCallback(const void *f1, const void *f2) {
     if (((BROWSERENTRY *) f1)->isdir && !(((BROWSERENTRY *) f2)->isdir)) return -1;
     if (!(((BROWSERENTRY *) f1)->isdir) && ((BROWSERENTRY *) f2)->isdir) return 1;
 
-    return stricmp(((BROWSERENTRY *) f1)->filename, ((BROWSERENTRY *) f2)->filename);
+    return strcasecmp(((BROWSERENTRY *) f1)->filename, ((BROWSERENTRY *) f2)->filename);
 }
 
 /***************************************************************************
@@ -282,9 +282,15 @@ int BrowserChangeFolder() {
  * BrowseDevice
  * Displays a list of files on the selected device
  ***************************************************************************/
+static char selectedRoot[10] = "uda:/";
+
+void SelectDevice(const char * root) {
+    snprintf(selectedRoot, sizeof (selectedRoot), "%s", root);
+}
+
 int BrowseDevice() {
     sprintf(browser.dir, "/");
-    sprintf(rootdir, "uda:/");
+    sprintf(rootdir, "%s", selectedRoot);
     ParseDirectory(); // Parse root directory
     return browser.numEntries;
 }

@@ -7,6 +7,9 @@
  * full-featured app using many more extensions, check out Snes9x GX.
  ***************************************************************************/
 
+#include <libfat/fat.h>
+#include <libxtaf/xtaf.h>
+#include <diskio/ata.h>
 #include <xetypes.h>
 #include <xenos/xe.h>
 #include <stdio.h>
@@ -15,7 +18,7 @@
 //#include <ogcsys.h>
 #include <unistd.h>
 //#include <wiiuse/wpad.h>
-//#include <fat.h>
+//#include <libfat/fat.h>
 #include <usb/usbmain.h>
 #include <xenon_soc/xenon_power.h>
 #include <debug.h>
@@ -55,6 +58,11 @@ int main() {
 
     usb_init();
     usb_do_poll();
+
+    // mount storage: uda:, udb: (USB), sda: (FAT disk), sda0:.. (Xbox 360 HDD)
+    xenon_ata_init();
+    fatInitDefault();
+    XTAFMount();
 
 
     // uart speed patch 115200 - jtag/freeboot

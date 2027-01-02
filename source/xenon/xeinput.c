@@ -35,7 +35,7 @@ void SYSInputUpdate() {
 
         /*
                 if(ctrl[joynum].logo){
-                    if(old_ctrl[joynum].select != ctrl[joynum].select){
+                    if(old_ctrl[joynum].back != ctrl[joynum].back){
                         SYSSaveState();
                     }
                     if(old_ctrl[joynum].start != ctrl[joynum].start){
@@ -68,7 +68,7 @@ void SYSInputUpdate() {
                     if (ctrl[joynum].b) input.pad[dev] |= INPUT_C;
 
                     if (ctrl[joynum].start) input.pad[dev] |= INPUT_START;
-                    if (ctrl[joynum].select) input.pad[dev] |= INPUT_MODE;
+                    if (ctrl[joynum].back) input.pad[dev] |= INPUT_MODE;
                     if (ctrl[joynum].up) input.pad[dev] |= INPUT_UP;
                     else
                         if (ctrl[joynum].down) input.pad[dev] |= INPUT_DOWN;
@@ -82,7 +82,7 @@ void SYSInputUpdate() {
                     if (ctrl[joynum].a) input.pad[dev] |= INPUT_A;
                     if (ctrl[joynum].b) input.pad[dev] |= INPUT_B;
                     if (ctrl[joynum].start) input.pad[dev] |= INPUT_START;
-                    if (ctrl[joynum].select) input.pad[dev] |= INPUT_MODE;
+                    if (ctrl[joynum].back) input.pad[dev] |= INPUT_MODE;
                     if (ctrl[joynum].up) input.pad[dev] |= INPUT_UP;
                     else
                         if (ctrl[joynum].down) input.pad[dev] |= INPUT_DOWN;
@@ -100,7 +100,7 @@ void SYSInputUpdate() {
                     if (ctrl[joynum].x) input.pad[dev] |= INPUT_X;
                     if (ctrl[joynum].y) input.pad[dev] |= INPUT_Y;
                     if (ctrl[joynum].lb) input.pad[dev] |= INPUT_Z;
-                    if (ctrl[joynum].select) input.pad[dev] |= INPUT_MODE;
+                    if (ctrl[joynum].back) input.pad[dev] |= INPUT_MODE;
 
                     if (ctrl[joynum].up) input.pad[dev] |= INPUT_UP;
                     else
