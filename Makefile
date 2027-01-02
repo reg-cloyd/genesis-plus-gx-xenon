@@ -38,8 +38,7 @@ LDFLAGS	=	-g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(notdir $@).map
 #---------------------------------------------------------------------------------
 # any extra libraries we wish to link with the project
 #---------------------------------------------------------------------------------
-LIBS	:=	-lxtaf -lfat -lpng -lbz2  -lxenon -lm -lz -lfreetype
-
+LIBS	:=	-lxtaf -lfat -lpng -lxenon -lm -lfreetype -lbz2 -lz
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
 # include and lib
